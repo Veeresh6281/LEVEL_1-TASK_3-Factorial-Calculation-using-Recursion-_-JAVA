@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class FactorialRecursion {
+
+    // Recursive method to calculate factorial
+    public static long factorial(int n) {
+        if (n == 0 || n == 1) { // Base case: 0! = 1, 1! = 1
+            return 1;
+        }
+        return n * factorial(n - 1); // Recursive step
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== Factorial Calculator (Recursion) ===");
+        System.out.print("Enter a non-negative integer: ");
+
+        // Validate input type
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input! Please enter an integer.");
+            scanner.close();
+            return;
+        }
+
+        int number = scanner.nextInt();
+
+        // Handle negative numbers
+        if (number < 0) {
+            System.out.println("Factorial is not defined for negative numbers.");
+        } else {
+            long result = factorial(number);
+            System.out.println("Factorial of " + number + " is: " + result);
+        }
+
+        scanner.close();
+    }
+}
